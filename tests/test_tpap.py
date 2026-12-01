@@ -19,6 +19,7 @@ from kasa import (
 )
 from kasa.device_factory import get_protocol
 from kasa.deviceconfig import TpapParameters
+from kasa.exceptions import SmartErrorCode, TimeoutError as KasaTimeoutError
 from kasa.json import dumps as json_dumps
 from kasa.transports import TpapTransport
 import pytest
@@ -218,3 +219,185 @@ async def test_entity_names_are_translated(hass: HomeAssistant) -> None:
         strings[f"component.{DOMAIN}.entity.switch.auto_update_enabled.name"]
         == "Auto-update enabled"
     )
+
+
+HANDSHAKE_1003 = AuthenticationError(
+    "Unable to complete handshake: TRANSPORT_UNKNOWN_CREDENTIALS_ERROR(1003)",
+    error_code=SmartErrorCode.TRANSPORT_UNKNOWN_CREDENTIALS_ERROR,
+)
+
+
+def _aes_advertising_hs200(update_error: Exception):
+    """Return an HS200 discovered with AES whose AES login fails as given."""
+    switch = _hs200(AES_CONNECTION)
+    switch.update.side_effect = update_error
+    return switch
+
+
+async def _reauth(hass: HomeAssistant, entry: MockConfigEntry, discovered, connect):
+    """Run a reauth with the test account; return the result and connect mock."""
+    entry.async_start_reauth(hass)
+    await hass.async_block_till_done()
+    [flow] = hass.config_entries.flow.async_progress_by_handler(
+        DOMAIN, match_context={"source": config_entries.SOURCE_REAUTH}
+    )
+    with (
+        patch(
+            "custom_components.tplink.config_flow.Discover.discover_single",
+            return_value=discovered,
+        ),
+        patch(
+            "custom_components.tplink.Device.connect", side_effect=connect
+        ) as connect_mock,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_USERNAME: USERNAME, CONF_PASSWORD: PASSWORD}
+        )
+        await hass.async_block_till_done()
+    return result, connect_mock
+
+
+async def test_reauth_falls_back_to_tpap_when_aes_handshake_gets_1003(
+    hass: HomeAssistant,
+) -> None:
+    """With Third-Party Compatibility on, the switch announces AES but wants TPAP."""
+    entry = _entry(AES_CONNECTION)
+    entry.add_to_hass(hass)
+    switch = _hs200(TPAP_CONNECTION)
+    switch.credentials_hash = TPAP_CREDENTIALS_HASH
+    attempts: list[DeviceConfig] = []
+
+    async def connect(*, config: DeviceConfig):
+        attempts.append(config)
+        return switch
+
+    result, _ = await _reauth(
+        hass, entry, _aes_advertising_hs200(HANDSHAKE_1003), connect
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+    fallback = attempts[0]
+    assert fallback.host == HOST
+    assert fallback.credentials == Credentials(USERNAME, PASSWORD)
+    assert fallback.connection_type == DeviceConnectionParameters(
+        DeviceFamily.SmartKasaSwitch,
+        DeviceEncryptionType.Tpap,
+        login_version=2,
+        https=False,
+        http_port=80,
+        tpap=TpapParameters(tls=0, port=80, pake=[2], mac=MAC),
+    )
+    assert isinstance(get_protocol(fallback)._transport, TpapTransport)
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.data[CONF_CONNECTION_PARAMETERS] == TPAP_CONNECTION.to_dict()
+    assert entry.data[CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH
+
+
+async def test_reauth_does_not_fall_back_for_a_wrong_password(
+    hass: HomeAssistant,
+) -> None:
+    """Only the 1003 handshake rejection means TPAP; a bad password stays an error."""
+    entry = _entry(AES_CONNECTION)
+    entry.add_to_hass(hass)
+    wrong_password = AuthenticationError(
+        "Error logging in: LOGIN_ERROR(-1501)", error_code=SmartErrorCode.LOGIN_ERROR
+    )
+
+    result, connect = await _reauth(
+        hass, entry, _aes_advertising_hs200(wrong_password), _hs200(TPAP_CONNECTION)
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_PASSWORD: "invalid_auth"}
+    connect.assert_not_called()
+
+
+async def test_reauth_reports_a_refused_tpap_fallback(hass: HomeAssistant) -> None:
+    """A TPAP login the switch refuses surfaces as invalid_auth with its reason."""
+    entry = _entry(AES_CONNECTION)
+    entry.add_to_hass(hass)
+
+    result, connect = await _reauth(
+        hass,
+        entry,
+        _aes_advertising_hs200(HANDSHAKE_1003),
+        AuthenticationError("TPAP pake_share refused"),
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {CONF_PASSWORD: "invalid_auth"}
+    assert result["description_placeholders"]["error"] == "TPAP pake_share refused"
+    connect.assert_called_once()
+
+
+async def test_discovery_keeps_saved_tpap_while_switch_announces_aes(
+    hass: HomeAssistant,
+) -> None:
+    """An offline-at-boot switch must not lose its TPAP login to an AES announcement."""
+    entry = _entry(TPAP_CONNECTION, **{CONF_CREDENTIALS_HASH: TPAP_CREDENTIALS_HASH})
+    entry.add_to_hass(hass)
+    with patch(
+        "custom_components.tplink.Device.connect",
+        side_effect=KasaTimeoutError("offline"),
+    ):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+
+    with patch(
+        "custom_components.tplink.Device.connect", return_value=_hs200(TPAP_CONNECTION)
+    ):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN,
+            context={"source": config_entries.SOURCE_INTEGRATION_DISCOVERY},
+            data={
+                CONF_HOST: "192.0.2.94",
+                CONF_MAC: MAC,
+                CONF_ALIAS: "Office Light",
+                CONF_DEVICE: _hs200(AES_CONNECTION),
+            },
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert entry.data[CONF_HOST] == "192.0.2.94"
+    assert entry.data[CONF_CONNECTION_PARAMETERS] == TPAP_CONNECTION.to_dict()
+    assert entry.data[CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH
+    assert entry.state is ConfigEntryState.LOADED
+
+
+async def test_new_switch_announcing_aes_is_added_over_tpap(
+    hass: HomeAssistant,
+) -> None:
+    """Adding a discovered 1.4.0 switch with compatibility on signs in over TPAP."""
+    switch = _hs200(TPAP_CONNECTION)
+    switch.credentials_hash = TPAP_CREDENTIALS_HASH
+
+    async def connect(*, config: DeviceConfig):
+        if config.connection_type.encryption_type is DeviceEncryptionType.Aes:
+            raise HANDSHAKE_1003
+        assert config.credentials == Credentials(USERNAME, PASSWORD)
+        return switch
+
+    with patch("custom_components.tplink.Device.connect", side_effect=connect):
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN,
+            context={"source": config_entries.SOURCE_INTEGRATION_DISCOVERY},
+            data={
+                CONF_HOST: HOST,
+                CONF_MAC: MAC,
+                CONF_ALIAS: "Office Light",
+                CONF_DEVICE: _hs200(AES_CONNECTION),
+            },
+        )
+        assert result["step_id"] == "discovery_auth_confirm"
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {CONF_USERNAME: USERNAME, CONF_PASSWORD: PASSWORD}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_CONNECTION_PARAMETERS] == TPAP_CONNECTION.to_dict()
+    assert result["data"][CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH

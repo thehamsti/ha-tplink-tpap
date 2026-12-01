@@ -311,5 +311,5 @@
   "requirements": [
     "https://github.com/thehamsti/python-kasa/releases/download/0.12.0.post1/python_kasa-0.12.0.post1-py3-none-any.whl#python-kasa[speedups]==0.12.0.post1"
   ],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

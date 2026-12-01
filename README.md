@@ -14,10 +14,11 @@ TPAP support exists in the unmerged
 [@ZeliardM](https://github.com/ZeliardM), which users report working on HS200, EP25,
 KP125M, P110 and others.
 
-This repository is the Core integration from Home Assistant **2026.11.3**, unchanged
-except that it installs python-kasa **0.12.0.post1** from
-[thehamsti/python-kasa](https://github.com/thehamsti/python-kasa) (0.12.0 plus
-python-kasa#1592) and ships the translation files Core builds at release time.
+This repository is the Core integration from Home Assistant **2026.11.3**. It installs
+python-kasa **0.12.0.post1** from [thehamsti/python-kasa](https://github.com/thehamsti/python-kasa)
+(0.12.0 plus python-kasa#1592), ships the translation files Core builds at release time,
+and changes the config flow in one place: a switch that refuses AES with 1003 is signed
+in over TPAP (see below).
 
 Because it keeps the `tplink` domain, it **replaces the built-in integration in place**:
 existing config entries, devices, entity IDs, automations and dashboards keep working,
@@ -30,19 +31,23 @@ and nothing is duplicated.
 2. Install **TP-Link Smart Home (TPAP)** and confirm that it replaces the built-in
    `tplink` integration.
 3. Restart Home Assistant. Settings → Devices & services → TP-Link Smart Home now says
-   *Custom integration* and shows version 0.1.0.
+   *Custom integration* and shows its version.
 
 ## Getting a TPAP device back
 
-1. In the Tapo or Kasa app, turn **Third-Party Compatibility** off. With it on, the HS200
-   on 1.4.0 announces AES, rejects it with 1003 and gives no TPAP login settings
-   ([#1](https://github.com/thehamsti/ha-tplink-tpap/issues/1) tracks signing in with it
-   on). Users report the setting is account-wide, so check your other TP-Link devices
-   afterwards.
-2. In Home Assistant, open the TP-Link entry that says *Authentication expired* (or
-   ⋮ → **Reconfigure**) and enter your TP-Link account email and password. Both are
-   case-sensitive. Each device signs in once; the TPAP settings and credentials are then
-   stored in its config entry.
+Open the TP-Link entry that says *Authentication expired* (Settings → Devices & services,
+under *Attention required*, **Reconfigure**) and enter your TP-Link account email and
+password. Both are case-sensitive. Each device signs in once; the TPAP settings and
+credentials are then stored in its config entry.
+
+**Third-Party Compatibility can stay on.** With it on, an HS200 on 1.4.0 announces AES,
+refuses the AES handshake with `TRANSPORT_UNKNOWN_CREDENTIALS_ERROR(1003)` before any
+login, and publishes no TPAP settings, yet accepts the account password over TPAP on its
+HTTP port ([python-kasa#1592](https://github.com/python-kasa/python-kasa/pull/1592)
+reports). When sign-in gets exactly that error from a `SMART.KASASWITCH`, this
+integration tries once more over TPAP (`tls 0`, the announced port, account password).
+Any other error is reported as before. Discovery also no longer swaps a working entry's
+TPAP settings for the AES it announces while the switch is offline at boot.
 
 ## Updating Home Assistant
 
@@ -60,7 +65,8 @@ pytest
 ```
 
 `tests/components/tplink` is Core's test suite, pointed at `custom_components.tplink`.
-`tests/test_tpap.py` checks that stored TPAP entries reach python-kasa's `TpapTransport`.
+`tests/test_tpap.py` covers TPAP entries reaching python-kasa's `TpapTransport` and the
+sign-in retry over TPAP.
 To move to a newer Core, copy `homeassistant/components/tplink` and
 `tests/components/tplink` from the new tag, then reapply the commits after
 "Import the tplink integration from Home Assistant Core 2026.11.3".
