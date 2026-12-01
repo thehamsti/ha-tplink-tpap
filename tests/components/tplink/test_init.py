@@ -19,8 +19,8 @@ from kasa.iot import IotStrip
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
-from homeassistant.components import tplink
-from homeassistant.components.tplink.const import (
+from custom_components import tplink
+from custom_components.tplink.const import (
     CONF_AES_KEYS,
     CONF_CONNECTION_PARAMETERS,
     CONF_CREDENTIALS_HASH,
@@ -79,9 +79,9 @@ async def test_configuring_tplink_causes_discovery(
 ) -> None:
     """Test that specifying empty config does discovery."""
     with (
-        patch("homeassistant.components.tplink.Discover.discover") as discover,
-        patch("homeassistant.components.tplink.Discover.discover_single"),
-        patch("homeassistant.components.tplink.Device.connect"),
+        patch("custom_components.tplink.Discover.discover") as discover,
+        patch("custom_components.tplink.Discover.discover_single"),
+        patch("custom_components.tplink.Device.connect"),
     ):
         discover.return_value = {MagicMock(): MagicMock()}
         await async_setup_component(hass, tplink.DOMAIN, {tplink.DOMAIN: {}})
@@ -237,7 +237,7 @@ async def test_config_entry_with_stored_credentials(
     mock_config_entry.add_to_hass(hass)
     with (
         patch(
-            "homeassistant.components.tplink.async_create_clientsession",
+            "custom_components.tplink.async_create_clientsession",
             return_value="Foo",
         ),
         override_side_effect(mock_discovery["discover"], lambda *_, **__: {}),
@@ -548,7 +548,7 @@ async def test_unlink_devices(
     assert device_entries[0].identifiers == set(test_identifiers)
 
     with (
-        patch("homeassistant.components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 3),
+        patch("custom_components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 3),
         _patch_discovery(),
         _patch_single_discovery(),
         _patch_connect(),
@@ -600,9 +600,9 @@ async def test_move_credentials_hash(
         return _mocked_device(device_config=config, credentials_hash="theNewHash")
 
     with (
-        patch("homeassistant.components.tplink.Device.connect", new=_connect),
-        patch("homeassistant.components.tplink.PLATFORMS", []),
-        patch("homeassistant.components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
+        patch("custom_components.tplink.Device.connect", new=_connect),
+        patch("custom_components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
         _patch_discovery(),
         _patch_single_discovery(),
     ):
@@ -644,11 +644,11 @@ async def test_move_credentials_hash_auth_error(
 
     with (
         patch(
-            "homeassistant.components.tplink.Device.connect",
+            "custom_components.tplink.Device.connect",
             side_effect=AuthenticationError,
         ),
-        patch("homeassistant.components.tplink.PLATFORMS", []),
-        patch("homeassistant.components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
+        patch("custom_components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
         _patch_discovery(),
         _patch_single_discovery(),
     ):
@@ -689,10 +689,10 @@ async def test_move_credentials_hash_other_error(
 
     with (
         patch(
-            "homeassistant.components.tplink.Device.connect", side_effect=KasaException
+            "custom_components.tplink.Device.connect", side_effect=KasaException
         ),
-        patch("homeassistant.components.tplink.PLATFORMS", []),
-        patch("homeassistant.components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
+        patch("custom_components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 4),
         _patch_discovery(),
         _patch_single_discovery(),
     ):
@@ -728,8 +728,8 @@ async def test_credentials_hash(
         return _mocked_device(device_config=config, credentials_hash="theHash")
 
     with (
-        patch("homeassistant.components.tplink.PLATFORMS", []),
-        patch("homeassistant.components.tplink.Device.connect", new=_connect),
+        patch("custom_components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.Device.connect", new=_connect),
         _patch_discovery(),
         _patch_single_discovery(),
     ):
@@ -759,13 +759,13 @@ async def test_credentials_hash_auth_error(
     )
 
     with (
-        patch("homeassistant.components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.PLATFORMS", []),
         patch(
-            "homeassistant.components.tplink.async_create_clientsession",
+            "custom_components.tplink.async_create_clientsession",
             return_value="Foo",
         ),
         patch(
-            "homeassistant.components.tplink.Device.connect",
+            "custom_components.tplink.Device.connect",
             side_effect=AuthenticationError,
         ) as connect_mock,
         _patch_discovery(),
@@ -843,13 +843,13 @@ async def test_migrate_remove_device_config(
         return _mocked_device(device_config=config, credentials_hash=credentials_hash)
 
     with (
-        patch("homeassistant.components.tplink.Device.connect", new=_connect),
-        patch("homeassistant.components.tplink.PLATFORMS", []),
+        patch("custom_components.tplink.Device.connect", new=_connect),
+        patch("custom_components.tplink.PLATFORMS", []),
         patch(
-            "homeassistant.components.tplink.async_create_clientsession",
+            "custom_components.tplink.async_create_clientsession",
             return_value="Foo",
         ),
-        patch("homeassistant.components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 5),
+        patch("custom_components.tplink.CONF_CONFIG_ENTRY_MINOR_VERSION", 5),
     ):
         await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()

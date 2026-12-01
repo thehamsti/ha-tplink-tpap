@@ -22,7 +22,7 @@ from homeassistant.components.camera import (
     async_get_mjpeg_stream,
     get_camera_from_entity_id,
 )
-from homeassistant.components.tplink.camera import TPLinkCameraEntity
+from custom_components.tplink.camera import TPLinkCameraEntity
 from homeassistant.components.websocket_api import TYPE_RESULT
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, HomeAssistantError
@@ -251,7 +251,7 @@ async def test_no_camera_image_when_streaming(
 
         mock_get_image.reset_mock()
         with patch(
-            "homeassistant.components.tplink.camera.async_aiohttp_proxy_stream",
+            "custom_components.tplink.camera.async_aiohttp_proxy_stream",
             new=_waiter,
         ):
             task = asyncio.create_task(_get_stream())

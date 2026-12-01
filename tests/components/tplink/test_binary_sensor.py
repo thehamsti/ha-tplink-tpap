@@ -5,9 +5,9 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
 
-from homeassistant.components.tplink.binary_sensor import BINARY_SENSOR_DESCRIPTIONS
-from homeassistant.components.tplink.const import DOMAIN
-from homeassistant.components.tplink.entity import EXCLUDED_FEATURES
+from custom_components.tplink.binary_sensor import BINARY_SENSOR_DESCRIPTIONS
+from custom_components.tplink.const import DOMAIN
+from custom_components.tplink.entity import EXCLUDED_FEATURES
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er

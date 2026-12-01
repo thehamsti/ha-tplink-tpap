@@ -1,0 +1,28 @@
+[project]
+name = "ha-tplink-tpap"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[dependency-groups]
+test = [
+    "python-kasa[speedups] @ https://github.com/thehamsti/python-kasa/releases/download/0.12.0.post1/python_kasa-0.12.0.post1-py3-none-any.whl",
+    "homeassistant==2026.11.3",
+    "pytest-homeassistant==2026.11.3",
+    "ha-ffmpeg==3.2.2",
+    "PyTurboJPEG==1.8.3",
+    "av==19.0.0",
+    "numpy==2.3.2",
+    "pytest-cov",
+]
+lint = ["ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx --cov=custom_components/tplink --cov-report=term-missing:skip-covered"
+
+[tool.ruff]
+target-version = "py314"
+extend-exclude = ["custom_components/tplink", "tests/components/tplink"]

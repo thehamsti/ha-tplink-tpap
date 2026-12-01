@@ -18,7 +18,7 @@ from kasa.iot import IotDevice
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
-from homeassistant.components import tplink
+from custom_components import tplink
 from homeassistant.components.light import (
     ATTR_BRIGHTNESS,
     ATTR_COLOR_MODE,
@@ -42,8 +42,8 @@ from homeassistant.components.scene import (
     SceneService,
     SceneServiceArgument,
 )
-from homeassistant.components.tplink.const import DOMAIN
-from homeassistant.components.tplink.services import (
+from custom_components.tplink.const import DOMAIN
+from custom_components.tplink.services import (
     SERVICE_RANDOM_EFFECT,
     SERVICE_SEQUENCE_EFFECT,
 )

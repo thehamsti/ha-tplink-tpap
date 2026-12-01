@@ -8,7 +8,7 @@ from kasa import DeviceConfig, Module
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from homeassistant.components.tplink import DOMAIN
+from custom_components.tplink import DOMAIN
 from homeassistant.core import HomeAssistant
 
 from . import _mocked_device
@@ -71,7 +71,7 @@ def _get_mock_devices():
 def mock_discovery():
     """Mock python-kasa discovery."""
     with patch.multiple(
-        "homeassistant.components.tplink.Discover",
+        "custom_components.tplink.Discover",
         discover=DEFAULT,
         discover_single=DEFAULT,
         try_connect_all=DEFAULT,
@@ -91,7 +91,7 @@ def mock_discovery():
 @pytest.fixture
 def mock_connect():
     """Mock python-kasa connect."""
-    with patch("homeassistant.components.tplink.Device.connect") as mock_connect:
+    with patch("custom_components.tplink.Device.connect") as mock_connect:
         devices = _get_mock_devices()
 
         def get_device(config):
@@ -121,7 +121,7 @@ def mock_init() -> Generator[dict[str, AsyncMock]]:
     in the logs during teardown of the hass fixture which calls async_unload.
     """
     with patch.multiple(
-        "homeassistant.components.tplink",
+        "custom_components.tplink",
         async_setup=DEFAULT,
         async_setup_entry=DEFAULT,
         async_unload_entry=DEFAULT,

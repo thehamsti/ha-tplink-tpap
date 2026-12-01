@@ -9,7 +9,7 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant import config_entries
 from homeassistant.components import stream
-from homeassistant.components.tplink import (
+from custom_components.tplink import (
     DOMAIN,
     AuthenticationError,
     Credentials,
@@ -17,8 +17,8 @@ from homeassistant.components.tplink import (
     DeviceConfig,
     KasaException,
 )
-from homeassistant.components.tplink.config_flow import TPLinkConfigFlow
-from homeassistant.components.tplink.const import (
+from custom_components.tplink.config_flow import TPLinkConfigFlow
+from custom_components.tplink.const import (
     CONF_CAMERA_CREDENTIALS,
     CONF_CONNECTION_PARAMETERS,
     CONF_CREDENTIALS_HASH,
@@ -502,7 +502,7 @@ async def test_discovery_new_credentials(
     assert mock_connect["connect"].call_count == 1
 
     with patch(
-        "homeassistant.components.tplink.config_flow.get_credentials",
+        "custom_components.tplink.config_flow.get_credentials",
         return_value=Credentials("fake_user", "fake_pass"),
     ):
         result2 = await hass.config_entries.flow.async_configure(
@@ -533,9 +533,9 @@ async def test_discovery_new_credentials_invalid(
     mock_device = mock_connect["mock_devices"][IP_ADDRESS]
 
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         patch(
-            "homeassistant.components.tplink.config_flow.get_credentials",
+            "custom_components.tplink.config_flow.get_credentials",
             return_value=None,
         ),
         override_side_effect(mock_connect["connect"], AuthenticationError),
@@ -559,7 +559,7 @@ async def test_discovery_new_credentials_invalid(
 
     with (
         patch(
-            "homeassistant.components.tplink.config_flow.get_credentials",
+            "custom_components.tplink.config_flow.get_credentials",
             return_value=Credentials("fake_user", "fake_pass"),
         ),
         override_side_effect(mock_connect["connect"], AuthenticationError),
@@ -1433,7 +1433,7 @@ async def test_integration_discovery_with_ip_change(
     """Test integration updates ip address from discovery."""
     mock_config_entry.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], KasaException()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -1481,7 +1481,7 @@ async def test_integration_discovery_with_ip_change(
 
     with (
         patch(
-            "homeassistant.components.tplink.async_create_clientsession",
+            "custom_components.tplink.async_create_clientsession",
             return_value="Foo",
         ),
         override_side_effect(mock_connect["connect"], lambda *_, **__: bulb),
@@ -1514,7 +1514,7 @@ async def test_integration_discovery_with_connection_change(
     )
     mock_config_entry.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], KasaException()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -1551,7 +1551,7 @@ async def test_integration_discovery_with_connection_change(
 
     with (
         patch(
-            "homeassistant.components.tplink.async_create_clientsession",
+            "custom_components.tplink.async_create_clientsession",
             return_value="Foo",
         ),
         override_side_effect(mock_connect["connect"], lambda *_, **__: bulb),
@@ -1592,7 +1592,7 @@ async def test_dhcp_discovery_with_ip_change(
     """Test dhcp discovery with an IP change."""
     mock_config_entry.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], KasaException()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -1823,7 +1823,7 @@ async def test_reauth_update_with_encryption_change(
     assert mock_config_entry.data[CONF_CREDENTIALS_HASH] == CREDENTIALS_HASH_AES
 
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], AuthenticationError()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -1894,7 +1894,7 @@ async def test_reauth_update_from_discovery(
     """Test reauth flow."""
     mock_config_entry.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], AuthenticationError()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -1943,7 +1943,7 @@ async def test_reauth_update_from_discovery_with_ip_change(
     """Test reauth flow."""
     mock_config_entry.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], AuthenticationError()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)
@@ -2284,7 +2284,7 @@ async def test_reauth_update_other_flows(
     mock_config_entry.add_to_hass(hass)
     mock_config_entry2.add_to_hass(hass)
     with (
-        patch("homeassistant.components.tplink.Discover.discover", return_value={}),
+        patch("custom_components.tplink.Discover.discover", return_value={}),
         override_side_effect(mock_connect["connect"], AuthenticationError()),
     ):
         await hass.config_entries.async_setup(mock_config_entry.entry_id)

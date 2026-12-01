@@ -9,15 +9,15 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from syrupy.assertion import SnapshotAssertion
 
-from homeassistant.components import tplink
+from custom_components import tplink
 from homeassistant.components.switch import (
     DOMAIN as SWITCH_DOMAIN,
     SERVICE_TURN_OFF,
     SERVICE_TURN_ON,
 )
-from homeassistant.components.tplink.const import DOMAIN
-from homeassistant.components.tplink.entity import EXCLUDED_FEATURES
-from homeassistant.components.tplink.switch import SWITCH_DESCRIPTIONS
+from custom_components.tplink.const import DOMAIN
+from custom_components.tplink.entity import EXCLUDED_FEATURES
+from custom_components.tplink.switch import SWITCH_DESCRIPTIONS
 from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.const import (
     ATTR_ENTITY_ID,

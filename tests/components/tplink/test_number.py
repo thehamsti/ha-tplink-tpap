@@ -9,9 +9,9 @@ from homeassistant.components.number import (
     DOMAIN as NUMBER_DOMAIN,
     SERVICE_SET_VALUE,
 )
-from homeassistant.components.tplink.const import DOMAIN
-from homeassistant.components.tplink.entity import EXCLUDED_FEATURES
-from homeassistant.components.tplink.number import NUMBER_DESCRIPTIONS
+from custom_components.tplink.const import DOMAIN
+from custom_components.tplink.entity import EXCLUDED_FEATURES
+from custom_components.tplink.number import NUMBER_DESCRIPTIONS
 from homeassistant.const import ATTR_ENTITY_ID, CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
