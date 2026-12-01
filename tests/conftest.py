@@ -1,4 +1,4 @@
-"""Let Home Assistant load the tplink custom integration in place of the built-in one."""
+"""Load the tplink custom integration in place of the built-in one."""
 
 import pytest
 

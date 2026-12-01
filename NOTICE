@@ -1,0 +1,16 @@
+ha-tplink-tpap
+Copyright 2026 thehamsti
+
+This product includes software from Home Assistant
+(https://github.com/home-assistant/core), Copyright Home Assistant
+contributors, licensed under the Apache License, Version 2.0:
+custom_components/tplink and tests/components/tplink are taken from
+homeassistant/components/tplink and tests/components/tplink at tag
+2026.11.3. Changes are listed in the git history of this repository.
+
+At runtime this integration installs python-kasa from
+https://github.com/thehamsti/python-kasa, a fork of
+https://github.com/python-kasa/python-kasa that carries the TPAP transport
+from python-kasa pull request #1592 by ZeliardM. python-kasa is licensed
+under the GNU General Public License v3.0 or later; it is not included in
+this repository.

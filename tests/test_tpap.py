@@ -5,8 +5,8 @@ real python-kasa from thehamsti/python-kasa (only Device.connect and discovery
 are mocked), so they fail against a python-kasa release without TPAP.
 """
 
-from collections.abc import Generator
 import base64
+from collections.abc import Generator
 from unittest.mock import patch
 
 from kasa import (
@@ -218,5 +218,3 @@ async def test_entity_names_are_translated(hass: HomeAssistant) -> None:
         strings[f"component.{DOMAIN}.entity.switch.auto_update_enabled.name"]
         == "Auto-update enabled"
     )
-
-
