@@ -13,6 +13,7 @@ test = [
     "av==19.0.0",
     "numpy==2.3.2",
     "pytest-cov",
+    "pytest-timeout",
 ]
 lint = ["ruff"]
 
@@ -21,6 +22,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+timeout = 120
 addopts = "-p no:respx --cov=custom_components/tplink --cov-report=term-missing:skip-covered"
 
 [tool.ruff]
