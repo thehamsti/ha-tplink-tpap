@@ -1,0 +1,498 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo xa est\u00e1 configurado",
+            "cannot_connect": "Non se puido conectar",
+            "no_devices_found": "Non se atoparon dispositivos na rede"
+        },
+        "error": {
+            "camera_creds": "Tes que establecer o nome de usuario e o contrasinal",
+            "cannot_connect": "Erro de conexi\u00f3n: {error}",
+            "cannot_connect_camera": "Non \u00e9 posible acceder ao fluxo da c\u00e1mara; verifica que configuraches a conta da c\u00e1mara: {error}",
+            "invalid_auth": "Non \u00e9 posible autenticar: {error}",
+            "invalid_camera_auth": "Fallou a autenticaci\u00f3n do fluxo da c\u00e1mara"
+        },
+        "flow_title": "{name} {model} ({host})",
+        "step": {
+            "camera_auth_confirm": {
+                "data": {
+                    "live_view": "Activar a vista en directo da c\u00e1mara",
+                    "password": "Contrasinal",
+                    "username": "Nome de usuario"
+                },
+                "data_description": {
+                    "live_view": "Activar a vista en directo crear\u00e1 a entidade de c\u00e1mara de vista en directo e require as credenciais da conta da c\u00e1mara.",
+                    "password": "Contrasinal da conta da c\u00e1mara configurado para o dispositivo na aplicaci\u00f3n Tapo.",
+                    "username": "Nome de usuario da conta da c\u00e1mara configurado para o dispositivo na aplicaci\u00f3n Tapo."
+                },
+                "description": "Introduce as credenciais da conta da c\u00e1mara do dispositivo.",
+                "title": "Establecer as credenciais da conta da c\u00e1mara"
+            },
+            "discovery_auth_confirm": {
+                "data": {
+                    "password": "Contrasinal",
+                    "username": "Nome de usuario"
+                },
+                "data_description": {
+                    "password": "O teu contrasinal da nube de TP-Link, que distingue entre mai\u00fasculas e min\u00fasculas.",
+                    "username": "O teu nome de usuario da nube de TP-Link, que \u00e9 o correo electr\u00f3nico completo e distingue entre mai\u00fasculas e min\u00fasculas."
+                },
+                "description": "O dispositivo require autenticaci\u00f3n; introduce a continuaci\u00f3n as t\u00faas credenciais de TP-Link. Ten en conta que tanto o correo electr\u00f3nico como o contrasinal distinguen entre mai\u00fasculas e min\u00fasculas.",
+                "title": "Autenticar"
+            },
+            "discovery_confirm": {
+                "description": "Queres configurar {name} {model} ({host})?"
+            },
+            "pick_device": {
+                "data": {
+                    "device": "Dispositivo"
+                },
+                "data_description": {
+                    "device": "Escolle o dispositivo TP-Link que engadir."
+                }
+            },
+            "reauth_confirm": {
+                "data": {
+                    "password": "Contrasinal",
+                    "username": "Nome de usuario"
+                },
+                "data_description": {
+                    "password": "O teu contrasinal da nube de TP-Link, que distingue entre mai\u00fasculas e min\u00fasculas.",
+                    "username": "O teu nome de usuario da nube de TP-Link, que \u00e9 o correo electr\u00f3nico completo e distingue entre mai\u00fasculas e min\u00fasculas."
+                },
+                "description": "O dispositivo require autenticaci\u00f3n; introduce a continuaci\u00f3n as t\u00faas credenciais de TP-Link. Ten en conta que tanto o correo electr\u00f3nico como o contrasinal distinguen entre mai\u00fasculas e min\u00fasculas.",
+                "title": "A autenticaci\u00f3n caducou para {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "Nome de host ou enderezo IP do teu dispositivo TP-Link."
+                },
+                "description": "Actualiza a configuraci\u00f3n do dispositivo {mac}",
+                "title": "Reconfigurar a entrada de TPLink"
+            },
+            "user": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "Nome de host ou enderezo IP do teu dispositivo TP-Link."
+                },
+                "description": "Se deixas o host baleiro, usarase o descubrimento para atopar dispositivos."
+            },
+            "user_auth_confirm": {
+                "data": {
+                    "password": "Contrasinal",
+                    "username": "Nome de usuario"
+                },
+                "data_description": {
+                    "password": "O teu contrasinal da nube de TP-Link, que distingue entre mai\u00fasculas e min\u00fasculas.",
+                    "username": "O teu nome de usuario da nube de TP-Link, que \u00e9 o correo electr\u00f3nico completo e distingue entre mai\u00fasculas e min\u00fasculas."
+                },
+                "description": "O dispositivo require autenticaci\u00f3n; introduce a continuaci\u00f3n as t\u00faas credenciais de TP-Link. Ten en conta que tanto o correo electr\u00f3nico como o contrasinal distinguen entre mai\u00fasculas e min\u00fasculas.",
+                "title": "Autenticar"
+            }
+        }
+    },
+    "device": {
+        "unnamed_device": {
+            "name": "{model} sen nome"
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "cloud_connection": {
+                "name": "Conexi\u00f3n \u00e1 nube"
+            },
+            "humidity_warning": {
+                "name": "Aviso de humidade"
+            },
+            "overheated": {
+                "name": "Sobrequecido"
+            },
+            "overloaded": {
+                "name": "Sobrecargado"
+            },
+            "temperature_warning": {
+                "name": "Aviso de temperatura"
+            },
+            "water_alert": {
+                "name": "Humidade",
+                "state": {
+                    "off": "Seco",
+                    "on": "Mollado"
+                }
+            }
+        },
+        "button": {
+            "charging_contacts_reset": {
+                "name": "Restablecer o consumible dos contactos de carga"
+            },
+            "filter_reset": {
+                "name": "Restablecer o consumible do filtro"
+            },
+            "main_brush_reset": {
+                "name": "Restablecer o consumible do cepillo principal"
+            },
+            "pair": {
+                "name": "Emparellar un novo dispositivo"
+            },
+            "pan_left": {
+                "name": "Xirar \u00e1 esquerda"
+            },
+            "pan_right": {
+                "name": "Xirar \u00e1 dereita"
+            },
+            "sensor_reset": {
+                "name": "Restablecer o consumible do sensor"
+            },
+            "side_brush_reset": {
+                "name": "Restablecer o consumible do cepillo lateral"
+            },
+            "stop_alarm": {
+                "name": "Deter a alarma"
+            },
+            "test_alarm": {
+                "name": "Probar a alarma"
+            },
+            "tilt_down": {
+                "name": "Inclinar cara abaixo"
+            },
+            "tilt_up": {
+                "name": "Inclinar cara arriba"
+            },
+            "unpair": {
+                "name": "Desemparellar o dispositivo"
+            }
+        },
+        "camera": {
+            "live_view": {
+                "name": "Vista en directo"
+            }
+        },
+        "number": {
+            "auto_off_minutes": {
+                "name": "Apagar en"
+            },
+            "clean_count": {
+                "name": "N\u00famero de limpezas"
+            },
+            "pan_step": {
+                "name": "Graos de xiro horizontal"
+            },
+            "power_protection_threshold": {
+                "name": "Protecci\u00f3n de potencia"
+            },
+            "smooth_transition_off": {
+                "name": "Apagado suave"
+            },
+            "smooth_transition_on": {
+                "name": "Acendido suave"
+            },
+            "temperature_offset": {
+                "name": "Desprazamento da temperatura"
+            },
+            "tilt_step": {
+                "name": "Graos de inclinaci\u00f3n"
+            }
+        },
+        "select": {
+            "alarm_sound": {
+                "name": "Son da alarma"
+            },
+            "alarm_volume": {
+                "name": "Volume da alarma"
+            },
+            "light_preset": {
+                "name": "Predefinici\u00f3n de luz"
+            }
+        },
+        "sensor": {
+            "alarm_source": {
+                "name": "Orixe da alarma"
+            },
+            "auto_off_at": {
+                "name": "Apagado autom\u00e1tico \u00e1s"
+            },
+            "charging_contacts_remaining": {
+                "name": "Contactos de carga restantes"
+            },
+            "charging_contacts_used": {
+                "name": "Contactos de carga usados"
+            },
+            "clean_area": {
+                "name": "\u00c1rea de limpeza"
+            },
+            "clean_progress": {
+                "name": "Progreso da limpeza"
+            },
+            "clean_time": {
+                "name": "Tempo de limpeza"
+            },
+            "consumption_this_month": {
+                "name": "Consumo deste mes"
+            },
+            "consumption_today": {
+                "name": "Consumo de hoxe"
+            },
+            "consumption_total": {
+                "name": "Consumo total"
+            },
+            "current_consumption": {
+                "name": "Consumo actual"
+            },
+            "device_time": {
+                "name": "Hora do dispositivo"
+            },
+            "filter_remaining": {
+                "name": "Vida restante do filtro"
+            },
+            "filter_used": {
+                "name": "Filtro usado"
+            },
+            "last_clean_area": {
+                "name": "\u00daltima \u00e1rea limpa"
+            },
+            "last_clean_time": {
+                "name": "Tempo da \u00faltima limpeza"
+            },
+            "last_clean_timestamp": {
+                "name": "Inicio da \u00faltima limpeza"
+            },
+            "main_brush_remaining": {
+                "name": "Cepillo principal restante"
+            },
+            "main_brush_used": {
+                "name": "Cepillo principal usado"
+            },
+            "on_since": {
+                "name": "Acendido desde"
+            },
+            "report_interval": {
+                "name": "Intervalo de informe"
+            },
+            "sensor_remaining": {
+                "name": "Sensor restante"
+            },
+            "sensor_used": {
+                "name": "Sensor usado"
+            },
+            "side_brush_remaining": {
+                "name": "Cepillo lateral restante"
+            },
+            "side_brush_used": {
+                "name": "Cepillo lateral usado"
+            },
+            "signal_level": {
+                "name": "Nivel do sinal"
+            },
+            "ssid": {
+                "name": "SSID"
+            },
+            "total_clean_area": {
+                "name": "\u00c1rea total limpa"
+            },
+            "total_clean_count": {
+                "name": "N\u00famero total de limpezas"
+            },
+            "total_clean_time": {
+                "name": "Tempo total de limpeza"
+            },
+            "vacuum_error": {
+                "name": "Erro",
+                "state": {
+                    "batterylow": "Bater\u00eda baixa",
+                    "dustbinremoved": "Falta o dep\u00f3sito do po",
+                    "lidarblocked": "Lidar bloqueado",
+                    "mainbrushstuck": "Cepillo principal atascado",
+                    "ok": "Sen erros",
+                    "sidebrushstuck": "Cepillo lateral atascado",
+                    "trapped": "Non se pode mover",
+                    "trappedcliff": "Non se pode mover (sensor de baleiro)",
+                    "unabletofinddock": "Non se atopa a base",
+                    "unabletomove": "Non se pode mover",
+                    "unknowninternal": "Erro desco\u00f1ecido; inf\u00f3rmao ao proxecto orixinal",
+                    "wheelblocked": "Roda bloqueada"
+                }
+            },
+            "water_alert_timestamp": {
+                "name": "\u00daltima alerta de fuga de auga"
+            }
+        },
+        "switch": {
+            "auto_off_enabled": {
+                "name": "Apagado autom\u00e1tico activado"
+            },
+            "auto_update_enabled": {
+                "name": "Actualizaci\u00f3n autom\u00e1tica activada"
+            },
+            "baby_cry_detection": {
+                "name": "Detecci\u00f3n de choro de beb\u00e9"
+            },
+            "carpet_boost": {
+                "name": "Boost en alfombras"
+            },
+            "child_lock": {
+                "name": "Bloqueo infantil"
+            },
+            "fan_sleep_mode": {
+                "name": "Modo de repouso do ventilador"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "motion_detection": {
+                "name": "Detecci\u00f3n de movemento"
+            },
+            "person_detection": {
+                "name": "Detecci\u00f3n de persoas"
+            },
+            "pir_enabled": {
+                "name": "Sensor de movemento"
+            },
+            "smooth_transitions": {
+                "name": "Transici\u00f3ns suaves"
+            },
+            "tamper_detection": {
+                "name": "Detecci\u00f3n de manipulaci\u00f3n"
+            }
+        },
+        "vacuum": {
+            "vacuum": {
+                "state_attributes": {
+                    "fan_speed": {
+                        "state": {
+                            "max": "M\u00e1ximo",
+                            "quiet": "Silencioso",
+                            "standard": "Est\u00e1ndar",
+                            "turbo": "Turbo",
+                            "ultra": "Ultra"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "device_authentication": {
+            "message": "Erro de autenticaci\u00f3n do dispositivo {func}: {exc}"
+        },
+        "device_error": {
+            "message": "Non se pode comunicar co dispositivo {func}: {exc}"
+        },
+        "device_timeout": {
+            "message": "Tempo esgotado ao comunicar co dispositivo {func}: {exc}"
+        },
+        "invalid_alarm_duration": {
+            "message": "Duraci\u00f3n non v\u00e1lida {duration}; dispo\u00f1ible: 1-{duration_max} s"
+        },
+        "set_custom_effect": {
+            "message": "Erro ao definir o efecto personalizado {effect}: {exc}"
+        },
+        "unexpected_device": {
+            "message": "Atopouse un dispositivo inesperado en {host}; agard\u00e1base {expected} e atopouse {found}"
+        }
+    },
+    "issues": {
+        "deprecated_entity": {
+            "description": "Detectamos que a entidade `{entity}` se est\u00e1 a usar en `{info}`\n\nCreamos unha nova entidade `{new_platform}` e deber\u00edas migrar `{info}` para usar esta nova entidade.\n\nCando remates de migrar `{info}` e queiras eliminar a entidade obsoleta `{entity}`, desactiva a entidade e reinicia Home Assistant.",
+            "title": "Detectouse o uso dunha entidade {platform} obsoleta"
+        }
+    },
+    "services": {
+        "random_effect": {
+            "description": "Define un efecto aleatorio.",
+            "fields": {
+                "backgrounds": {
+                    "description": "Lista de secuencias HSV (m\u00e1x. 16).",
+                    "name": "Fondos"
+                },
+                "brightness": {
+                    "description": "Brillo inicial.",
+                    "name": "Brillo"
+                },
+                "brightness_range": {
+                    "description": "Rango do brillo.",
+                    "name": "Rango do brillo"
+                },
+                "duration": {
+                    "description": "Duraci\u00f3n.",
+                    "name": "Duraci\u00f3n"
+                },
+                "fadeoff": {
+                    "description": "Esvaecemento final.",
+                    "name": "Esvaecemento final"
+                },
+                "hue_range": {
+                    "description": "Rango do ton.",
+                    "name": "Rango do ton"
+                },
+                "init_states": {
+                    "description": "Secuencia HSV inicial.",
+                    "name": "Estados iniciais"
+                },
+                "random_seed": {
+                    "description": "Semente aleatoria.",
+                    "name": "Semente aleatoria"
+                },
+                "saturation_range": {
+                    "description": "Rango da saturaci\u00f3n.",
+                    "name": "Rango da saturaci\u00f3n"
+                },
+                "segments": {
+                    "description": "Lista de segmentos (0 para todos).",
+                    "name": "Segmentos"
+                },
+                "transition": {
+                    "description": "Transici\u00f3n.",
+                    "name": "Transici\u00f3n"
+                },
+                "transition_range": {
+                    "description": "Rango da transici\u00f3n.",
+                    "name": "Rango da transici\u00f3n"
+                }
+            },
+            "name": "Efecto aleatorio"
+        },
+        "sequence_effect": {
+            "description": "Define un efecto de secuencia.",
+            "fields": {
+                "brightness": {
+                    "description": "Brillo inicial.",
+                    "name": "Brillo"
+                },
+                "direction": {
+                    "description": "Direcci\u00f3n.",
+                    "name": "Direcci\u00f3n"
+                },
+                "duration": {
+                    "description": "Duraci\u00f3n.",
+                    "name": "Duraci\u00f3n"
+                },
+                "repeat_times": {
+                    "description": "Repetici\u00f3ns (0 para continuo).",
+                    "name": "Repetici\u00f3ns"
+                },
+                "segments": {
+                    "description": "Lista de segmentos (0 para todos).",
+                    "name": "Segmentos"
+                },
+                "sequence": {
+                    "description": "Lista de secuencias HSV (m\u00e1x. 16).",
+                    "name": "Secuencia"
+                },
+                "spread": {
+                    "description": "Velocidade de propagaci\u00f3n.",
+                    "name": "Propagaci\u00f3n"
+                },
+                "transition": {
+                    "description": "Transici\u00f3n.",
+                    "name": "Transici\u00f3n"
+                }
+            },
+            "name": "Efecto de secuencia"
+        }
+    }
+}

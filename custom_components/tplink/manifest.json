@@ -6,7 +6,7 @@
     "lighting.bulbs_lamps",
     "security_safety.cameras"
   ],
-  "codeowners": ["@rytilahti", "@bdraco", "@sdb9696"],
+  "codeowners": ["@thehamsti"],
   "config_flow": true,
   "connectivity": ["network"],
   "dependencies": ["network", "ffmpeg", "stream"],
@@ -303,10 +303,13 @@
       "macaddress": "F0A731*"
     }
   ],
-  "documentation": "https://www.home-assistant.io/integrations/tplink",
+  "documentation": "https://github.com/thehamsti/ha-tplink-tpap",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/thehamsti/ha-tplink-tpap/issues",
   "loggers": ["kasa"],
-  "quality_scale": "platinum",
-  "requirements": ["python-kasa[speedups]==0.12.0"]
+  "requirements": [
+    "https://github.com/thehamsti/python-kasa/releases/download/0.12.0.post1/python_kasa-0.12.0.post1-py3-none-any.whl#python-kasa[speedups]==0.12.0.post1"
+  ],
+  "version": "0.1.0"
 }
