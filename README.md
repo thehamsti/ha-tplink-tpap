@@ -17,8 +17,8 @@ KP125M, P110 and others.
 This repository is the Core integration from Home Assistant **2026.11.3**. It installs
 python-kasa **0.12.0.post1** from [thehamsti/python-kasa](https://github.com/thehamsti/python-kasa)
 (0.12.0 plus python-kasa#1592), ships the translation files Core builds at release time,
-and changes the config flow in one place: a switch that refuses AES with 1003 is signed
-in over TPAP (see below).
+and changes one thing: a switch that refuses AES with 1003 is signed in over TPAP, at
+sign-in and when it reloads after another device's sign-in (see below).
 
 Because it keeps the `tplink` domain, it **replaces the built-in integration in place**:
 existing config entries, devices, entity IDs, automations and dashboards keep working,
@@ -37,8 +37,9 @@ and nothing is duplicated.
 
 Open the TP-Link entry that says *Authentication expired* (Settings → Devices & services,
 under *Attention required*, **Reconfigure**) and enter your TP-Link account email and
-password. Both are case-sensitive. Each device signs in once; the TPAP settings and
-credentials are then stored in its config entry.
+password. Both are case-sensitive. One sign-in is enough: the other TP-Link devices
+waiting for one reload with the same account, and each stores its TPAP settings and
+credentials in its config entry.
 
 **Third-Party Compatibility can stay on.** With it on, an HS200 on 1.4.0 announces AES,
 refuses the AES handshake with `TRANSPORT_UNKNOWN_CREDENTIALS_ERROR(1003)` before any

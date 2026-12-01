@@ -58,6 +58,7 @@ from .const import (
 )
 from .coordinator import TPLinkConfigEntry, TPLinkData, TPLinkDataUpdateCoordinator
 from .services import async_setup_services
+from .tpap import async_connect
 
 DISCOVERY_INTERVAL = timedelta(minutes=15)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -168,7 +169,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: TPLinkConfigEntry) -> No
         config.credentials_hash = entry_credentials_hash
 
     try:
-        device: Device = await Device.connect(config=config)
+        device: Device = await async_connect(
+            config, cast(str, entry.unique_id).upper(), credentials
+        )
     except AuthenticationError as ex:
         # If the stored credentials_hash was used but doesn't work remove it
         if not credentials and entry_credentials_hash:
@@ -206,6 +209,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: TPLinkConfigEntry) -> No
         updates[CONF_ALIAS] = device.alias
     if entry.data.get(CONF_MODEL) != device.model:
         updates[CONF_MODEL] = device.model
+    connection_type = device.config.connection_type
+    if connection_type.encryption_type is not config.connection_type.encryption_type:
+        updates[CONF_CONNECTION_PARAMETERS] = connection_type.to_dict()
+        updates[CONF_USES_HTTP] = device.config.uses_http
     if updates:
         hass.config_entries.async_update_entry(
             entry,

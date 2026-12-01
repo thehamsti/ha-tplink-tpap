@@ -401,3 +401,87 @@ async def test_new_switch_announcing_aes_is_added_over_tpap(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"][CONF_CONNECTION_PARAMETERS] == TPAP_CONNECTION.to_dict()
     assert result["data"][CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH
+
+
+async def test_one_sign_in_brings_back_every_switch(hass: HomeAssistant) -> None:
+    """Signing in on one switch logs the others in over TPAP when they reload."""
+    nursery_host, nursery_mac = "192.0.2.90", "f0:09:0d:00:00:90"
+    office = _entry(AES_CONNECTION)
+    nursery = MockConfigEntry(
+        domain=DOMAIN,
+        title="Nursery Light HS200",
+        unique_id=nursery_mac,
+        data={**office.data, CONF_HOST: nursery_host, CONF_ALIAS: "Nursery Light"},
+    )
+    office.add_to_hass(hass)
+    nursery.add_to_hass(hass)
+    tpap_logins: list[DeviceConfig] = []
+
+    async def connect(*, config: DeviceConfig):
+        if config.connection_type.encryption_type is DeviceEncryptionType.Aes:
+            raise HANDSHAKE_1003
+        tpap_logins.append(config)
+        mac = MAC if config.host == HOST else nursery_mac
+        switch = _mocked_device(
+            device_config=config, mac=mac, model="HS200", ip_address=config.host
+        )
+        switch.credentials_hash = TPAP_CREDENTIALS_HASH
+        return switch
+
+    with patch("custom_components.tplink.Device.connect", side_effect=connect):
+        await hass.config_entries.async_setup(office.entry_id)
+        await hass.async_block_till_done()
+    assert office.state is nursery.state is ConfigEntryState.SETUP_ERROR
+    assert tpap_logins == []
+
+    [flow] = hass.config_entries.flow.async_progress_by_handler(
+        DOMAIN,
+        match_context={
+            "source": config_entries.SOURCE_REAUTH,
+            "entry_id": office.entry_id,
+        },
+    )
+    with (
+        patch(
+            "custom_components.tplink.config_flow.Discover.discover_single",
+            return_value=_aes_advertising_hs200(HANDSHAKE_1003),
+        ),
+        patch("custom_components.tplink.Device.connect", side_effect=connect),
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            flow["flow_id"], {CONF_USERNAME: USERNAME, CONF_PASSWORD: PASSWORD}
+        )
+        await hass.async_block_till_done()
+
+    assert result["reason"] == "reauth_successful"
+    assert office.state is nursery.state is ConfigEntryState.LOADED
+    assert {config.host for config in tpap_logins} == {HOST, nursery_host}
+    nursery_tpap = DeviceConnectionParameters(
+        DeviceFamily.SmartKasaSwitch,
+        DeviceEncryptionType.Tpap,
+        login_version=2,
+        https=False,
+        http_port=80,
+        tpap=TpapParameters(tls=0, port=80, pake=[2], mac=nursery_mac.upper()),
+    )
+    assert nursery.data[CONF_CONNECTION_PARAMETERS] == nursery_tpap.to_dict()
+    assert nursery.data[CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH
+    assert office.data[CONF_CREDENTIALS_HASH] == TPAP_CREDENTIALS_HASH
+    assert not hass.config_entries.flow.async_progress_by_handler(
+        DOMAIN, match_context={"source": config_entries.SOURCE_REAUTH}
+    )
+
+
+async def test_setup_without_a_sign_in_does_not_try_tpap(hass: HomeAssistant) -> None:
+    """Without credentials from a sign-in, startup does not spend a TPAP login."""
+    entry = _entry(AES_CONNECTION)
+    entry.add_to_hass(hass)
+    with patch(
+        "custom_components.tplink.Device.connect", side_effect=HANDSHAKE_1003
+    ) as connect:
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    connect.assert_called_once()
+    assert entry.data[CONF_CONNECTION_PARAMETERS] == AES_CONNECTION.to_dict()
