@@ -26,5 +26,5 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - name: python-kasa is the TPAP build
-        run: python -c "import importlib.metadata as m; v = m.version('python-kasa'); assert v == '0.12.0.post1', v"
+        run: python -c "import importlib.metadata as m; v = m.version('python-kasa'); assert v == '0.12.0.post2', v"
       - run: pytest -v

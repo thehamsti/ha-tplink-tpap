@@ -136,6 +136,45 @@ async def test_stored_tpap_entry_connects_over_tpap(hass: HomeAssistant) -> None
     assert (url.scheme, url.host, url.port) == ("http", HOST, 80)
 
 
+async def test_entry_with_only_the_password_shadow_connects(
+    hass: HomeAssistant,
+) -> None:
+    """An entry storing the device's password hash, and no account, logs in."""
+    shadow_hash = base64.b64encode(
+        json_dumps(
+            {
+                "pwd_shadow": {
+                    "extra_crypt": {
+                        "type": "password_shadow",
+                        "params": {"passwd_id": 2},
+                    },
+                    "value": "ab" * 20,
+                }
+            }
+        ).encode()
+    ).decode()
+    entry = _entry(TPAP_CONNECTION, **{CONF_CREDENTIALS_HASH: shadow_hash})
+    entry.add_to_hass(hass)
+    seen: list[DeviceConfig] = []
+
+    async def connect(*, config: DeviceConfig):
+        seen.append(config)
+        switch = _hs200(TPAP_CONNECTION)
+        switch.credentials_hash = shadow_hash
+        return switch
+
+    with patch("custom_components.tplink.Device.connect", side_effect=connect):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    assert entry.data[CONF_CREDENTIALS_HASH] == shadow_hash
+    transport = get_protocol(seen[0])._transport
+    assert isinstance(transport, TpapTransport)
+    assert transport._credentials is None
+    assert transport.credentials_hash == shadow_hash
+
+
 async def test_failed_aes_entry_moves_to_tpap_then_reauths(hass: HomeAssistant) -> None:
     """The path a 1.4.0 HS200 takes once it announces TPAP.
 

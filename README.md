@@ -41,6 +41,12 @@ password. Both are case-sensitive. One sign-in is enough: the other TP-Link devi
 waiting for one reload with the same account, and each stores its TPAP settings and
 credentials in its config entry.
 
+For devices that keep the password hashed (an HS200 asks for `password_shadow`), the
+entry stores only that hash after the first login, not your email and password
+(python-kasa 0.12.0.post2). Home Assistant keeps credentials unencrypted in
+`.storage`, so this keeps your TP-Link cloud password out of it and its backups; the
+hash still lets someone on your network log in to the device itself.
+
 **Third-Party Compatibility can stay on.** With it on, an HS200 on 1.4.0 announces AES,
 refuses the AES handshake with `TRANSPORT_UNKNOWN_CREDENTIALS_ERROR(1003)` before any
 login, and publishes no TPAP settings, yet accepts the account password over TPAP on its
