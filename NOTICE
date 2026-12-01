@@ -14,3 +14,9 @@ https://github.com/python-kasa/python-kasa that carries the TPAP transport
 from python-kasa pull request #1592 by ZeliardM. python-kasa is licensed
 under the GNU General Public License v3.0 or later; it is not included in
 this repository.
+
+custom_components/tplink/brand/icon.png and icon@2x.png are the TP-Link
+icons from https://github.com/home-assistant/brands (core_brands/tplink),
+the same icons Home Assistant shows for the built-in integration. TP-Link
+is a trademark of TP-Link Systems Inc.; this project is not affiliated
+with or endorsed by TP-Link.
