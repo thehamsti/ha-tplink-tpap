@@ -6,7 +6,7 @@ import logging
 import math
 from typing import Any, override
 
-from kasa import Device, Module
+from kasa_tpap import Device, Module
 
 from homeassistant.components.fan import (
     DOMAIN as FAN_DOMAIN,

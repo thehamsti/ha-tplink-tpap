@@ -6,7 +6,7 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 
 from freezegun.api import FrozenDateTimeFactory
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Device,
     DeviceConfig,
@@ -15,7 +15,7 @@ from kasa import (
     KasaException,
     Module,
 )
-from kasa.iot import IotStrip
+from kasa_tpap.iot import IotStrip
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 

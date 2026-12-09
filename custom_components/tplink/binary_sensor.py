@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Final, cast, override
 
-from kasa import Feature
+from kasa_tpap import Feature
 
 from homeassistant.components.binary_sensor import (
     DOMAIN as BINARY_SENSOR_DOMAIN,

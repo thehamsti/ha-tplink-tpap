@@ -5,8 +5,8 @@ from datetime import timedelta
 import logging
 from typing import override
 
-from kasa import AuthenticationError, Credentials, Device, KasaException
-from kasa.iot import IotStrip
+from kasa_tpap import AuthenticationError, Credentials, Device, KasaException
+from kasa_tpap.iot import IotStrip
 
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.config_entries import ConfigEntry

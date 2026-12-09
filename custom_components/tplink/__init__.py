@@ -8,7 +8,7 @@ import logging
 from typing import Any, cast
 
 from aiohttp import ClientSession
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Credentials,
     Device,
@@ -16,7 +16,7 @@ from kasa import (
     Discover,
     KasaException,
 )
-from kasa.httpclient import get_cookie_jar
+from kasa_tpap.httpclient import get_cookie_jar
 
 from homeassistant import config_entries
 from homeassistant.components import network

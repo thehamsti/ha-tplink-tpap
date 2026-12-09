@@ -5,9 +5,9 @@ from dataclasses import dataclass
 import logging
 from typing import Any, override
 
-from kasa import Device, DeviceType, KasaException, LightState, Module
-from kasa.interfaces import LightEffect
-from kasa.iot import IotDevice
+from kasa_tpap import Device, DeviceType, KasaException, LightState, Module
+from kasa_tpap.interfaces import LightEffect
+from kasa_tpap.iot import IotDevice
 
 from homeassistant.components.light import (
     ATTR_BRIGHTNESS,

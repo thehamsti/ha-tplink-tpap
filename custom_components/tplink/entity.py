@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 import logging
 from typing import Any, Concatenate, override
 
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Device,
     DeviceType,

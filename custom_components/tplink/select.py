@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Final, cast, override
 
-from kasa import Device, Feature
+from kasa_tpap import Device, Feature
 
 from homeassistant.components.select import (
     DOMAIN as SELECT_DOMAIN,

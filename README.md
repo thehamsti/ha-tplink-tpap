@@ -15,8 +15,10 @@ TPAP support exists in the unmerged
 KP125M, P110 and others.
 
 This repository is the Core integration from Home Assistant **2026.11.3**. It installs
-python-kasa **0.12.0.post1** from [thehamsti/python-kasa](https://github.com/thehamsti/python-kasa)
-(0.12.0 plus python-kasa#1592), ships the translation files Core builds at release time,
+**python-kasa-tpap** 0.12.0.post3 from [thehamsti/python-kasa](https://github.com/thehamsti/python-kasa)
+(python-kasa 0.12.0 plus python-kasa#1592, packaged as the module `kasa_tpap` so it sits
+next to the python-kasa that Home Assistant and other integrations install), ships the
+translation files Core builds at release time,
 and changes one thing: a switch that refuses AES with 1003 is signed in over TPAP, at
 sign-in and when it reloads after another device's sign-in (see below).
 
@@ -58,9 +60,11 @@ TPAP settings for the AES it announces while the switch is offline at boot.
 
 ## Updating Home Assistant
 
-This copy is pinned to the Core 2026.11.3 integration. Core 2026.12 moves to
-python-kasa 0.13.0, still without TPAP. Before a Core update, check this repository for a
-matching release. Once a python-kasa release with TPAP reaches Core, uninstall this
+This copy is the Core 2026.11.3 integration and runs on Core 2026.12 as well. Up to
+0.1.3 it installed its TPAP build under the python-kasa name, and Home Assistant replaced
+it with PyPI's python-kasa whenever another integration upgraded that package (pytapo, used
+by Tapo Controls, requires it unpinned), so the switches stopped loading after Core updates.
+Since 0.1.4 it imports only `kasa_tpap`, which nothing else installs or upgrades. Once a python-kasa release with TPAP reaches Core, uninstall this
 integration and restart to go back to the built-in one.
 
 ## Development

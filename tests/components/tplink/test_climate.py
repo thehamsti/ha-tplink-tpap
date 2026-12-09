@@ -2,8 +2,8 @@
 
 from datetime import timedelta
 
-from kasa import Device, Feature, Module
-from kasa.smart.modules.temperaturecontrol import ThermostatState
+from kasa_tpap import Device, Feature, Module
+from kasa_tpap.smart.modules.temperaturecontrol import ThermostatState
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from syrupy.assertion import SnapshotAssertion

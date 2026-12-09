@@ -2,7 +2,7 @@
 
 from typing import Final
 
-from kasa.smart.modules.clean import AreaUnit
+from kasa_tpap.smart.modules.clean import AreaUnit
 
 from homeassistant.const import Platform, UnitOfArea, UnitOfTemperature
 

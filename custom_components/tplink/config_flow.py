@@ -4,7 +4,7 @@ from collections.abc import Mapping
 import logging
 from typing import TYPE_CHECKING, Any, Self, cast, override
 
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Credentials,
     Device,

@@ -4,7 +4,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from unittest.mock import DEFAULT, AsyncMock, patch
 
-from kasa import DeviceConfig, Module
+from kasa_tpap import DeviceConfig, Module
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 

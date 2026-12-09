@@ -3,8 +3,8 @@
 from datetime import timedelta
 from unittest.mock import AsyncMock
 
-from kasa import AuthenticationError, Device, KasaException, Module, TimeoutError
-from kasa.iot import IotStrip
+from kasa_tpap import AuthenticationError, Device, KasaException, Module, TimeoutError
+from kasa_tpap.iot import IotStrip
 import pytest
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from syrupy.assertion import SnapshotAssertion

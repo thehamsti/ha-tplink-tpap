@@ -1,6 +1,6 @@
 """Tests for tplink number platform."""
 
-from kasa import Feature
+from kasa_tpap import Feature
 from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
 

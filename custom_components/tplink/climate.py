@@ -5,8 +5,8 @@ from dataclasses import dataclass
 import logging
 from typing import Any, cast, override
 
-from kasa import Device, Module
-from kasa.smart.modules.temperaturecontrol import ThermostatState
+from kasa_tpap import Device, Module
+from kasa_tpap.smart.modules.temperaturecontrol import ThermostatState
 
 from homeassistant.components.climate import (
     ATTR_TEMPERATURE,

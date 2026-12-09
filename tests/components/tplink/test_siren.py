@@ -1,6 +1,6 @@
 """Tests for siren platform."""
 
-from kasa import Device, Module
+from kasa_tpap import Device, Module
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion

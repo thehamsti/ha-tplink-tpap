@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from kasa import Device
+from kasa_tpap import Device
 
 from homeassistant.components.automation import automations_with_entity
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN

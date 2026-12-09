@@ -1,6 +1,6 @@
 """Tests for the diagnostics data provided by the TP-Link integration."""
 
-from kasa import Device
+from kasa_tpap import Device
 import pytest
 from pytest_homeassistant.common import async_load_json_object_fixture
 from pytest_homeassistant.components.diagnostics import get_diagnostics_for_config_entry

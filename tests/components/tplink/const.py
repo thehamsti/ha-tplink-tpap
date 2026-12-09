@@ -1,6 +1,6 @@
 """Constants for the tplink component tests."""
 
-from kasa import (
+from kasa_tpap import (
     DeviceConfig,
     DeviceConnectionParameters,
     DeviceEncryptionType,

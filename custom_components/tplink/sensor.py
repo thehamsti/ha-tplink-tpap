@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from operator import methodcaller
 from typing import TYPE_CHECKING, Any, cast, override
 
-from kasa import Feature
-from kasa.smart.modules.clean import ErrorCode as VacuumError
+from kasa_tpap import Feature
+from kasa_tpap.smart.modules.clean import ErrorCode as VacuumError
 
 from homeassistant.components.sensor import (
     DOMAIN as SENSOR_DOMAIN,

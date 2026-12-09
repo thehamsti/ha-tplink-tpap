@@ -3,7 +3,7 @@
 import logging
 from unittest.mock import ANY, AsyncMock, patch
 
-from kasa import Module, TimeoutError
+from kasa_tpap import Module, TimeoutError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 

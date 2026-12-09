@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Final, override
 
-from kasa import Feature
+from kasa_tpap import Feature
 
 from homeassistant.components.button import (
     DOMAIN as BUTTON_DOMAIN,

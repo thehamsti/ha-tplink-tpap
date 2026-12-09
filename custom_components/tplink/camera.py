@@ -8,7 +8,7 @@ from typing import override
 
 from aiohttp import web
 from haffmpeg.camera import CameraMjpeg
-from kasa import Device, Module, StreamResolution
+from kasa_tpap import Device, Module, StreamResolution
 
 from homeassistant.components import ffmpeg, stream
 from homeassistant.components.camera import (

@@ -3,7 +3,7 @@
 from dataclasses import replace
 import logging
 
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Credentials,
     Device,
@@ -12,8 +12,8 @@ from kasa import (
     DeviceEncryptionType,
     DeviceFamily,
 )
-from kasa.deviceconfig import TpapParameters
-from kasa.exceptions import SmartErrorCode
+from kasa_tpap.deviceconfig import TpapParameters
+from kasa_tpap.exceptions import SmartErrorCode
 
 _LOGGER = logging.getLogger(__name__)
 

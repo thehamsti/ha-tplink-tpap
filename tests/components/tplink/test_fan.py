@@ -1,7 +1,7 @@
 """Tests for fan platform."""
 
 from freezegun.api import FrozenDateTimeFactory
-from kasa import Device, Module
+from kasa_tpap import Device, Module
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from syrupy.assertion import SnapshotAssertion
 

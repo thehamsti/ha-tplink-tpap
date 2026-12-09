@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import logging
 from typing import Final, cast, override
 
-from kasa import Device, Feature
+from kasa_tpap import Device, Feature
 
 from homeassistant.components.number import (
     DOMAIN as NUMBER_DOMAIN,

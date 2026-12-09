@@ -9,7 +9,7 @@ import base64
 from collections.abc import Generator
 from unittest.mock import patch
 
-from kasa import (
+from kasa_tpap import (
     AuthenticationError,
     Credentials,
     DeviceConfig,
@@ -17,11 +17,11 @@ from kasa import (
     DeviceEncryptionType,
     DeviceFamily,
 )
-from kasa.device_factory import get_protocol
-from kasa.deviceconfig import TpapParameters
-from kasa.exceptions import SmartErrorCode, TimeoutError as KasaTimeoutError
-from kasa.json import dumps as json_dumps
-from kasa.transports import TpapTransport
+from kasa_tpap.device_factory import get_protocol
+from kasa_tpap.deviceconfig import TpapParameters
+from kasa_tpap.exceptions import SmartErrorCode, TimeoutError as KasaTimeoutError
+from kasa_tpap.json import dumps as json_dumps
+from kasa_tpap.transports import TpapTransport
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 

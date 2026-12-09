@@ -1,11 +1,11 @@
 [project]
 name = "ha-tplink-tpap"
-version = "0.1.3"
+version = "0.1.4"
 requires-python = ">=3.14"
 
 [dependency-groups]
 test = [
-    "python-kasa[speedups] @ https://github.com/thehamsti/python-kasa/releases/download/0.12.0.post2/python_kasa-0.12.0.post2-py3-none-any.whl",
+    "python-kasa-tpap[speedups] @ https://github.com/thehamsti/python-kasa/releases/download/0.12.0.post3/python_kasa_tpap-0.12.0.post3-py3-none-any.whl",
     "homeassistant==2026.11.3",
     "pytest-homeassistant==2026.11.3",
     "ha-ffmpeg==3.2.2",

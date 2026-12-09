@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import math
 from typing import TYPE_CHECKING, Any, cast, override
 
-from kasa import Device, Module
+from kasa_tpap import Device, Module
 
 from homeassistant.components.siren import (
     ATTR_DURATION,

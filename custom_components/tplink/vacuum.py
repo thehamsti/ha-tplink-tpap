@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import Any, override
 
-from kasa import Device, Module
-from kasa.smart.modules.clean import Clean, Status
+from kasa_tpap import Device, Module
+from kasa_tpap.smart.modules.clean import Clean, Status
 
 from homeassistant.components.vacuum import (
     DOMAIN as VACUUM_DOMAIN,

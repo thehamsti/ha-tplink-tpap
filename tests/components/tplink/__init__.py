@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from kasa import (
+from kasa_tpap import (
     BaseProtocol,
     Device,
     DeviceType,
@@ -15,11 +15,11 @@ from kasa import (
     Module,
     ThermostatState,
 )
-from kasa.interfaces import Fan, Light, LightEffect, LightState, Thermostat
-from kasa.smart.modules import Speaker
-from kasa.smart.modules.alarm import Alarm
-from kasa.smart.modules.clean import AreaUnit, Clean, ErrorCode, Status
-from kasa.smartcam.modules.camera import LOCAL_STREAMING_PORT, Camera
+from kasa_tpap.interfaces import Fan, Light, LightEffect, LightState, Thermostat
+from kasa_tpap.smart.modules import Speaker
+from kasa_tpap.smart.modules.alarm import Alarm
+from kasa_tpap.smart.modules.clean import AreaUnit, Clean, ErrorCode, Status
+from kasa_tpap.smartcam.modules.camera import LOCAL_STREAMING_PORT, Camera
 from pytest_homeassistant.common import MockConfigEntry, load_json_value_fixture
 from syrupy.assertion import SnapshotAssertion
 

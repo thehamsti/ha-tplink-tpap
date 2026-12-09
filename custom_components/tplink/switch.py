@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import logging
 from typing import Any, cast, override
 
-from kasa import Feature
+from kasa_tpap import Feature
 
 from homeassistant.components.switch import (
     DOMAIN as SWITCH_DOMAIN,

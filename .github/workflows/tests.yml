@@ -13,6 +13,7 @@ jobs:
   pytest:
     name: Lint and pytest
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -25,6 +26,13 @@ jobs:
       - run: pip install --group test --group lint
       - run: ruff check .
       - run: ruff format --check .
-      - name: python-kasa is the TPAP build
-        run: python -c "import importlib.metadata as m; v = m.version('python-kasa'); assert v == '0.12.0.post2', v"
+      # Home Assistant installs python-kasa for other integrations (pytapo pulls it
+      # in unpinned) with --upgrade; the integration must not depend on which
+      # python-kasa that leaves behind.
+      - name: Upgrade python-kasa and pytapo like Home Assistant does
+        run: pip install --upgrade 'python-kasa[speedups]' pytapo
+      - name: The integration imports only kasa_tpap
+        run: "! grep -rnE '^\\s*(from|import)\\s+kasa([.[:space:]]|$)' custom_components/tplink tests"
+      - name: python-kasa-tpap is the TPAP build
+        run: python -c "import importlib.metadata as m; v = m.version('python-kasa-tpap'); assert v == '0.12.0.post3', v"
       - run: pytest -v

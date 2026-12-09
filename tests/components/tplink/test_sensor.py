@@ -1,6 +1,6 @@
 """Tests for light platform."""
 
-from kasa import Device, Feature, Module
+from kasa_tpap import Device, Feature, Module
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
