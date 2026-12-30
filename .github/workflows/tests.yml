@@ -24,7 +24,7 @@ jobs:
       - if: runner.environment == 'github-hosted'
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libturbojpeg0 ffmpeg
       - run: python -m pip install --upgrade pip
-      - run: pip install --group test --group lint
+      - run: pip install --group test --group lint habluetooth==7.2.2
       - run: ruff check .
       - run: ruff format --check .
       # Home Assistant installs python-kasa for other integrations (pytapo pulls it
